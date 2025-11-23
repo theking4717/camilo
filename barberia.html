@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saturno Barber Shop</title>
+  <style>
+    /* Estilos generales */
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #0f0f0f, #1c1c1c);
+      color: #fff;
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    /* Estilos del encabezado */
+    header {
+      background: #000;
+      padding: 30px;
+      text-align: center;
+      border-bottom: 2px solid #f0c040;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 3em;
+      color: #f0c040;
+      text-shadow: 2px 2px #222;
+    }
+
+    /* Estilos de la navegación */
+    nav {
+      background: #2c2c2c;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      padding: 15px;
+      border-bottom: 1px solid #444;
+    }
+
+    nav button {
+      background: #f0c040;
+      border: none;
+      padding: 12px 20px;
+      font-weight: bold;
+      color: #000;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    nav button:hover {
+      background: #ffd85c;
+    }
+
+    /* Estilos de las secciones */
+    section {
+      display: none;
+      padding: 30px;
+    }
+
+    section.active {
+      display: block;
+    }
+
+    /* Estilos de los barberos */
+    .barbero {
+      background: #444;
+      padding: 15px;
+      margin: 15px 0;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 0 10px #000;
+    }
+
+    /* Estilos de los formularios */
+    label,
+    select,
+    input,
+    button {
+      display: block;
+      margin: 10px 0;
+      font-size: 1em;
+    }
+
+    input,
+    select {
+      padding: 8px;
+      border-radius: 5px;
+      border: none;
+      width: 100%;
+      max-width: 300px;
+      background-color: #333;
+      color: #fff;
+    }
+
+    button {
+      padding: 10px 20px;
+      background: #f0c040;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      border-radius: 5px;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #ffd85c;
+    }
+
+    /* Estilos de las listas */
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      margin: 8px 0;
+      background: #333;
+      padding: 10px;
+      border-radius: 5px;
+    }
+
+    /* Estilos específicos para la tarjeta de reserva */
+    :root {
+      --bg: #0f0f12;
+      --card: #1a1a1f;
+      --text: #f4f4f8;
+      --muted: #9aa0a6;
+      --accent: #ff6a00;
+      --accent-2: #00d4ff;
+      --danger: #e8505b;
+      --ok: #33d17a;
+      --border: #2a2a32;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    main {
+      max-width: 1024px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .grid {
+      display: grid;
+      gap: 24px;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 900px) {
+      .grid {
+        grid-template-columns: 1.2fr 1fr;
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    .card h2 {
+      margin: 0 0 12px 0;
+      font-size: 1.2rem;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    form .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    form .row.single {
+      grid-template-columns: 1fr;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: var(--muted);
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #101015;
+      color: var(--text);
+      outline: none;
+    }
+
+    textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+      border: none;
+    }
+
+    .flex {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .spacer {
+      flex: 1;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+    }
+
+    .table th,
+    .table td {
+      border-bottom: 1px solid var(--border);
+      padding: 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .table th {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .empty {
+      padding: 14px;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      color: var(--muted);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      z-index: 100;
+      background: #141419;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 12px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Saturno Barber Shop</h1>
+  </header>
+
+  <nav>
+    <button onclick="mostrarSeccion('reserva')">Reservar cita</button>
+    <button onclick="mostrarSeccion('contacto')">Contacto y redes</button>
+    <button onclick="mostrarSeccion('admin')">Administrador</button>
+  </nav>
+
+  <main>
+    <div class="grid">
+      <!-- Card: Reserva -->
+      <section class="card active" id="reserva">
+        <h2>Hacer una reserva</h2>
+        <p class="muted">Completa los datos y confirma tu cita. Te llegará la confirmación en pantalla.</p>
+
+        <form id="form-reserva">
+          <div class="row">
+            <div>
+              <label for="nombre">Nombre completo</label>
+              <input type="text" id="nombre" required placeholder="Ej: Camilo Herrera" />
+            </div>
+            <div>
+              <label for="telefono">Teléfono</label>
+              <input type="tel" id="telefono" required placeholder="Ej: 3001234567" />
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label for="servicio">Servicio</label>
+              <select id="servicio" required>
+                <option value="">Selecciona un servicio</option>
+                <option value="corte_clasico">Corte clásico</option>
+                <option value="fade_barba">Fade + barba</option>
+                <option value="afeitado_tradicional">Afeitado tradicional</option>
+                <option value="barba_cejas">Barba y cejas</option>
+              </select>
+            </div>
+            <div>
+              <label for="fecha">Fecha</label>
+              <input type="date" id="fecha" required />
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label for="hora">Hora</label>
+              <select id="hora" required>
+                <option value="">Selecciona una hora</option>
+              </select>
+            </div>
+            <div>
+              <label for="barbero">Barbero</label>
+              <select id="barbero" required>
+                <option value="">Selecciona un barbero</option>
+                <option value="saturno">Saturno</option>
+                <option value="leo">Leo</option>
+                <option value="brayan">Brayan</option>
+              </select>
+            </div>
+          </div>
+          <div class="row single">
+            <div>
+              <label for="nota">Notas (opcional)</label>
+              <textarea id="nota" placeholder="Preferencias, alergias, estilo deseado..."></textarea>
+            </div>
+          </div>
+
+          <div class="flex">
+            <button type="submit">Confirmar reserva</button>
+            <span class="badge" id="slot-status">Disponibilidad no verificada</span>
+            <div class="spacer"></div>
+
+          </div>
+        </form>
+
+        <div id="mis-reservas" style="margin-top:14px; display:none;">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Fecha</th>
+                <th>Hora</th>
+                <th>Servicio</th>
+                <th>Barbero</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-mis"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Card: Admin -->
+      <section class="card" id="admin">
+        <div class="flex">
+          <h2>Panel administrador</h2>
+          <div class="spacer"></div>
+          <button class="btn-outline" id="btn-logout" style="display:none;">Cerrar sesión</button>
+        </div>
+        <p class="muted" id="admin-desc">Inicia sesión para ver y gestionar reservas.</p>
+
+        <!-- Login -->
+        <form id="form-login">
+          <div class="row single">
+            <div>
+              <label for="usuario">Usuario</label>
+              <input type="text" id="usuario" placeholder="admin" required />
+            </div>
+          </div>
+          <div class="row single">
+            <div>
+              <label for="password">Contraseña</label>
+              <input type="password" id="password" placeholder="1234" required />
+            </div>
+          </div>
+          <button type="submit">Entrar</button>
+        </form>
+
+        <!-- Panel -->
+        <div id="panel-admin" style="display:none;">
+          <div class="flex" style="margin: 8px 0 10px;">
+            <button class="btn-outline" id="btn-export">Exportar JSON</button>
+            <button class="btn-outline" id="btn-clear">Vaciar todo</button>
+            <div class="spacer"></div>
+            <label class="muted">Filtro estado:</label>
+            <select id="filtro-estado" class="badge">
+              <option value="todos">Todos</option>
+              <option value="pendiente">Pendiente</option>
+              <option value="cumplida">Cumplida</option>
+            </select>
+          </div>
+
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Cliente</th>
+                <th>Contacto</th>
+                <th>Servicio</th>
+                <th>Fecha y hora</th>
+                <th>Barbero</th>
+                <th>Notas</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-admin"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" style="display:none;"></div>
+
+  <!-- Sección Horarios -->
+  <section id="horarios">
+    <h2>Ver Horarios</h2>
+    <label for="fechaConsulta">Fecha:</label>
+    <input type="date" id="fechaConsulta">
+    <label for="barberoConsulta">Barbero:</label>
+    <select id="barberoConsulta">
+      <option value="">Seleccionar Barbero</option>
+      <option value="saturno">Saturno</option>
+      <option value="leo">Leo</option>
+      <option value="brayan">Brayan</option>
+    </select>
+    <button onclick="mostrarHorarios()">Mostrar Horarios</button>
+    <h3>Horarios:</h3>
+    <ul id="listaHorarios"></ul>
+  </section>
+
+  <!-- Sección Contacto -->
+  <section id="contacto">
+    <h2>Contacto y redes</h2>
+    <p>📍 Dirección: Calle Saturno #123, Medellín</p>
+    <p>📞 Teléfono: +57 300 123 4567</p>
+    <p>📸 Instagram: <a href="#" style="color:#f0c040;">@saturnobarber</a></p>
+    <p>📘 Facebook: <a href="#" style="color:#f0c040;">Saturno Barber Shop</a></p>
+  </section>
+
+  <script>
+    // --- Utilidades ---
+    const STORAGE_KEY = 'reservas';
+    const ADMIN_USER = 'admin';
+    const ADMIN_PASS = 'saturno123';
+
+    // Define las horas disponibles
+    const HORAS_DISPONIBLES = ["09:00 AM", "10:00 AM", "11:00 AM", "12:00 PM", "1:00 PM", "2:00 PM", "3:00PM",  "4:00 PM",  "5:00 PM","6:00PM","7.00 PM"];
+
+    const q = sel => document.querySelector(sel);
+    const el = {
+      formReserva: q('#form-reserva'),
+      nombre: q('#nombre'),
+      telefono: q('#telefono'),
+      servicio: q('#servicio'),
+      fecha: q('#fecha'),
+      hora: q('#hora'),
+      barbero: q('#barbero'),
+      nota: q('#nota'),
+      slotStatus: q('#slot-status'),
+      btnVerMis: q('#btn-ver-mis'),
+      misReservas: q('#mis-reservas'),
+      tbodyMis: q('#tbody-mis'),
+
+      formLogin: q('#form-login'),
+      usuario: q('#usuario'),
+      password: q('#password'),
+      panelAdmin: q('#panel-admin'),
+      adminDesc: q('#admin-desc'),
+      btnLogout: q('#btn-logout'),
+      filtroEstado: q('#filtro-estado'),
+      tbodyAdmin: q('#tbody-admin'),
+
+      btnExport: q('#btn-export'),
+      btnClear: q('#btn-clear'),
+      toast: q('#toast'),
+
+      //Nuevos elementos
+      fechaConsulta: q('#fechaConsulta'),
+      barberoConsulta: q('#barberoConsulta'),
+      listaHorarios: q('#listaHorarios')
+    };
+
+    //Funciones de visualización
+    function mostrarSeccion(id) {
+      document.querySelectorAll("section").forEach(s => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+    }
+
+    const toast = (msg) => {
+      el.toast.textContent = msg;
+      el.toast.style.display = 'block';
+      setTimeout(() => { el.toast.style.display = 'none'; }, 2200);
+    };
+
+    //Funciones de almacenamiento local
+    const getReservas = () => {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      } catch {
+        return [];
+      }
+    };
+    const setReservas = (arr) => {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
+    };
+
+    const genId = () => 'r_' + Math.random().toString(36).slice(2, 9);
+
+    const isSlotTaken = (fecha, hora, barbero) => {
+      return getReservas().some(r => r.fecha === fecha && r.hora === hora && r.barbero === barbero && r.estado !== 'cumplida');
+    };
+
+    const formatDT = (f, h) => {
+      const dt = new Date(f + 'T' + h);
+      const opts = { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' };
+      return isNaN(dt) ? `${f} ${h}` : dt.toLocaleString('es-CO', opts);
+    };
+
+    // --- Reserva ---
+    const renderMisReservas = () => {
+      const tel = el.telefono.value.trim();
+      const data = getReservas().filter(r => r.telefono === tel);
+      el.tbodyMis.innerHTML = data.length ? data.map(r => `
+        <tr>
+          <td>${r.fecha}</td>
+          <td>${r.hora}</td>
+          <td>${r.servicio}</td>
+          <td>${r.barbero}</td>
+          <td><span class="badge">${r.estado}</span></td>
+        </tr>
+      `).join('') : `<tr><td colspan="5"><div class="empty">No hay reservas para este teléfono.</div></td></tr>`;
+    };
+
+    //el.btnVerMis.addEventListener('click', () => { //Eliminado por no estar definido
+    //  const tel = el.telefono.value.trim();
+    //  if (!tel) { toast('Ingresa tu teléfono para ver tus reservas'); return; }
+    //  renderMisReservas();
+    //  el.misReservas.style.display = 'block';
+    //});
+
+    // Validación simple de disponibilidad al cambiar fecha/hora/barbero
+    const checkSlot = () => {
+      const f = el.fecha.value, h = el.hora.value, b = el.barbero.value;
+      if (!f || !h || !b) {
+        el.slotStatus.textContent = 'Disponibilidad no verificada';
+        el.slotStatus.style.color = 'var(--muted)';
+        return;
+      }
+      if (isSlotTaken(f, h, b)) {
+        el.slotStatus.textContent = 'Horario ocupado';
+        el.slotStatus.style.color = 'var(--danger)';
+      } else {
+        el.slotStatus.textContent = 'Horario disponible';
+        el.slotStatus.style.color = 'var(--ok)';
+      }
+    };
+    ['change', 'keyup'].forEach(ev => {
+      [el.fecha, el.hora, el.barbero].forEach(c => c.addEventListener(ev, checkSlot));
+    });
+
+    //Función para actualizar las horas disponibles en el select
+    const actualizarHoras = () => {
+      const fecha = el.fecha.value;
+      const barbero = el.barbero.value;
+      const reservas = getReservas();
+      const horasOcupadas = reservas.filter(r => r.fecha === fecha && r.barbero === barbero).map(r => r.hora);
+      let horaSelect = document.getElementById("hora");
+      horaSelect.innerHTML = "<option value=''>Selecciona una hora</option>"; // Limpiar y añadir la opción por defecto
+
+      HORAS_DISPONIBLES.forEach(hora => {
+        if (!horasOcupadas.includes(hora)) {
+          let option = document.createElement("option");
+          option.value = hora;
+          option.textContent = hora;
+          horaSelect.appendChild(option);
+        }
+      });
+    }
+
+    // Llama a actualizarHoras cuando cambian la fecha o el barbero
+    el.fecha.addEventListener('change', actualizarHoras);
+    el.barbero.addEventListener('change', actualizarHoras);
+
+    el.formReserva.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nombre = el.nombre.value.trim();
+      const telefono = el.telefono.value.trim();
+      const servicio = el.servicio.value;
+      const fecha = el.fecha.value;
+      const hora = el.hora.value;
+      const barbero = el.barbero.value;
+      const nota = el.nota.value.trim();
+
+      if (!nombre || !telefono || !servicio || !fecha || !hora || !barbero) {
+        toast('Completa todos los campos requeridos');
+        return;
+      }
+      if (isSlotTaken(fecha, hora, barbero)) {
+        toast('Ese horario ya está ocupado con ese barbero');
+        return;
+      }
+
+      const nueva = {
+        id: genId(),
+        nombre, telefono, servicio, fecha, hora, barbero, nota,
+        estado: 'pendiente', // pendiente | cumplida
+        creadaEn: new Date().toISOString()
+      };
+      const arr = getReservas();
+      arr.push(nueva);
+      setReservas(arr);
+
+      el.formReserva.reset();
+      el.slotStatus.textContent = 'Disponibilidad no verificada';
+      el.slotStatus.style.color = 'var(--muted)';
+      toast('Reserva creada correctamente');
+      el.misReservas.style.display = 'none';
+
+      //Actualizar horas disponibles después de guardar la reserva
+      actualizarHoras();
+    });
+
+    // --- Admin ---
+    const renderAdmin = () => {
+      const filtro = el.filtroEstado.value;
+      const data = getReservas().filter(r => filtro === 'todos' ? true : r.estado === filtro);
+      if (!data.length) {
+        el.tbodyAdmin.innerHTML = `<tr><td colspan="8"><div class="empty">No hay reservas para mostrar.</div></td></tr>`;
+        return;
+      }
+      el.tbodyAdmin.innerHTML = data.map(r => `
+        <tr>
+          <td><strong>${r.nombre}</strong></td>
+          <td>${r.telefono}</td>
+          <td>${r.servicio}</td>
+          <td>${formatDT(r.fecha, r.hora)}</td>
+          <td>${r.barbero}</td>
+          <td>${r.nota || '-'}</td>
+          <td><span class="badge">${r.estado}</span></td>
+          <td class="flex">
+            <button class="btn-outline" data-action="toggle" data-id="${r.id}">
+              ${r.estado === 'pendiente' ? 'Marcar cumplida' : 'Marcar pendiente'}
+            </button>
+            <button class="btn-danger" data-action="delete" data-id="${r.id}">Eliminar</button>
+          </td>
+        </tr>
+      `).join('');
+    };
+
+    el.filtroEstado.addEventListener('change', renderAdmin);
+
+    el.tbodyAdmin.addEventListener('click', (e) => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      const id = btn.getAttribute('data-id');
+      const action = btn.getAttribute('data-action');
+      let arr = getReservas();
+
+      if (action === 'delete') {
+        arr = arr.filter(r => r.id !== id);
+        setReservas(arr);
+        toast('Reserva eliminada');
+        renderAdmin();
+      }
+      if (action === 'toggle') {
+        arr = arr.map(r => r.id === id ? { ...r, estado: r.estado === 'pendiente' ? 'cumplida' : 'pendiente' } : r);
+        setReservas(arr);
+        toast('Estado actualizado');
+        renderAdmin();
+      }
+    });
+
+    el.formLogin.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const user = el.usuario.value.trim();
+      const pass = el.password.value.trim();
+      if (user === ADMIN_USER && pass === ADMIN_PASS) {
+        el.formLogin.style.display = 'none';
+        el.panelAdmin.style.display = 'block';
+        el.btnLogout.style.display = 'inline-flex';
+        el.adminDesc.textContent = 'Sesión iniciada';
+        renderAdmin();
+        toast('Bienvenido, administrador');
+      } else {
+        toast('Credenciales incorrectas');
+      }
+    });
+
+    el.btnLogout.addEventListener('click', () => {
+      el.panelAdmin.style.display = 'none';
+      el.formLogin.style.display = 'block';
+      el.btnLogout.style.display = 'none';
+      el.adminDesc.textContent = 'Inicia sesión para ver y gestionar reservas.';
+      el.usuario.value = '';
+      el.password.value = '';
+    });
+
+    el.btnExport.addEventListener('click', () => {
+      const data = getReservas();
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'reservas.json'; a.click();
+      URL.revokeObjectURL(url);
+      toast('Exportación iniciada');
+    });
+
+    el.btnClear.addEventListener('click', () => {
+      if (!confirm('¿Seguro que quieres vaciar todas las reservas?')) return;
+      setReservas([]);
+      renderAdmin();
+      toast('Reservas vaciadas');
+    });
+
+    // Prellenar fecha/ hora mínimas
+    const today = new Date();
+    const pad = (n) => String(n).padStart(2, '0');
+    el.fecha.min = today.toISOString().slice(0, 10);
+    //el.hora.value = `${pad(today.getHours())}:${pad(Math.max(0, today.getMinutes() + 30 - (today.getMinutes() % 30)))}`; //Eliminado porque ahora es un select
+
+    //Event listeners para la sección de horarios
+    el.fechaConsulta.addEventListener("change", mostrarHorarios);
+    el.barberoConsulta.addEventListener("change", mostrarHorarios);
+
+    //Función para mostrar los horarios disponibles
+    function mostrarHorarios() {
+      const fecha = el.fechaConsulta.value;
+      const barbero = el.barberoConsulta.value;
+      const reservas = getReservas();
+      const horasOcupadas = reservas.filter(r => r.fecha === fecha && r.barbero === barbero).map(r => r.hora);
+      el.listaHorarios.innerHTML = "";
+
+      HORAS_DISPONIBLES.forEach(hora => {
+        let item = document.createElement("li");
+        item.textContent = `${hora} - ${horasOcupadas.includes(hora) ? "Ocupado" : "Disponible"}`;
+        el.listaHorarios.appendChild(item);
+      });
+    }
+
+    //Inicialización: Cargar horarios al cargar la página
+    mostrarHorarios();
+  </script>
+</body>
+
+</html>
